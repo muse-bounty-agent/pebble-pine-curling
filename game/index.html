@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pebble &amp; Pine Curling Club</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #241a12;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  #rink {
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: auto;
+    display: block;
+    box-shadow: 0 18px 60px rgba(0,0,0,0.55);
+    cursor: crosshair;
+  }
+</style>
+</head>
+<body>
+<canvas id="rink" width="1280" height="720" aria-label="Pebble and Pine curling rink"></canvas>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
