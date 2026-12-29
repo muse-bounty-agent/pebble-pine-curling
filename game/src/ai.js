@@ -75,9 +75,9 @@ export function chooseShot(stones, patches, team, stonesLeft, difficulty) {
     }
   }
   // Human error, smaller as the difficulty rises.
-  const err = (1.15 - difficulty * 0.18);
-  best.angle += (Math.random() - 0.5) * 0.012 * err;
-  best.speed *= 1 + (Math.random() - 0.5) * 0.045 * err;
+  const err = (1.35 - difficulty * 0.22);
+  best.angle += (Math.random() - 0.5) * 0.016 * err;
+  best.speed *= 1 + (Math.random() - 0.5) * 0.06 * err;
   best.spin += (Math.random() - 0.5) * 0.3 * err;
   return best;
 }

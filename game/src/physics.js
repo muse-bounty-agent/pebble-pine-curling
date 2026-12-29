@@ -22,7 +22,7 @@ export function frictionAt(patches, x, y, sweeping) {
   let f = BASE_FRICTION;
   if (patch && patch.kind === 'thaw') f *= 1.68;
   if (patch && patch.kind === 'frost') f *= 0.62;
-  if (sweeping) f *= 0.58;
+  if (sweeping) f *= 0.9;
   return f;
 }
 
@@ -52,7 +52,7 @@ export function stepStones(stones, patches, dt, sweepStoneId) {
     let curl = s.spin * 4.3 * Math.max(0, 1.25 - speed / 260);
     if (patch && patch.kind === 'thaw') curl *= 0.25;
     if (patch && patch.kind === 'frost') curl *= 1.45;
-    if (sweeping) curl *= 0.35;
+    if (sweeping) curl *= 0.55;
     const px = -s.vy / speed;
     const py = s.vx / speed;
     s.vx += px * curl * dt;
@@ -172,8 +172,8 @@ export function evaluatePosition(stones, team) {
     if (s.out) continue;
     const d = distToButton(s);
     const sign = s.team === team ? 1 : -1;
-    if (inHouse(s)) score += sign * Math.max(0, 3.2 - d / 60);
-    else if (inGuardZone(s) && Math.abs(s.y - SHEET.centreY) < 90) score += sign * 1.1;
+    if (inHouse(s)) score += sign * Math.max(0, 4.4 - d / 52);
+    else if (inGuardZone(s) && Math.abs(s.y - SHEET.centreY) < 90) score += sign * 1.6;
   }
   return score;
 }
